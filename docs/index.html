@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joyeux Anniversaire 🎂</title>
+    <meta
+      name="description"
+      content="Une surprise d'anniversaire élégante et pleine de tendresse pour Lady Valentine Josse."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              night: "#0e1320",
+              blush: "#f7c6d6",
+              rose: "#f18fb0",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body class="min-h-screen text-slate-100 bg-[radial-gradient(circle_at_top,_#1f2d4d_0%,_#0e1320_45%)]">
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <header class="relative z-[2] min-h-screen px-5 pt-24 pb-8 grid place-items-center gap-8">
+      <div class="reveal w-full max-w-4xl rounded-3xl border border-white/20 bg-white/10 backdrop-blur-md shadow-2xl p-6 md:p-8 text-center">
+        <p class="uppercase tracking-[0.2em] text-xs font-semibold text-blush">Joyeux Anniversaire</p>
+        <h1 class="font-serif text-4xl md:text-6xl mt-3">À mon amour, Valentine</h1>
+        <p class="text-slate-300 mt-4 leading-8 max-w-2xl mx-auto">
+          Une petite page pour un immense amour. Fais défiler la page pour découvrir ton cadeau.
+        </p>
+      </div>
+      <div class="cake-wrap reveal">
+        <svg
+          class="cake-svg"
+          viewBox="0 0 260 220"
+          role="img"
+          aria-label="Illustration d'un gateau d'anniversaire"
+        >
+          <ellipse cx="130" cy="198" rx="88" ry="12" fill="rgba(255,255,255,0.25)" />
+
+          <rect x="52" y="132" width="156" height="54" rx="16" fill="#dd86a9" />
+          <rect x="52" y="126" width="156" height="10" rx="5" fill="#f7c6d6" />
+
+          <rect x="70" y="88" width="120" height="48" rx="14" fill="#ebaec4" />
+          <rect x="70" y="82" width="120" height="10" rx="5" fill="#ffdfe8" />
+
+          <rect x="88" y="50" width="84" height="40" rx="12" fill="#f5c7d6" />
+          <rect x="88" y="44" width="84" height="10" rx="5" fill="#fff0f5" />
+
+          <rect x="106" y="20" width="8" height="24" rx="3" fill="#ffe8b2" />
+          <rect x="126" y="18" width="8" height="26" rx="3" fill="#ffe8b2" />
+          <rect x="146" y="20" width="8" height="24" rx="3" fill="#ffe8b2" />
+
+          <path class="flame flame-1" d="M110 14 C105 8,108 4,110 0 C112 4,115 8,110 14 Z" fill="#ffc66d" />
+          <path class="flame flame-2" d="M130 12 C125 7,128 3,130 0 C132 3,135 7,130 12 Z" fill="#ffc66d" />
+          <path class="flame flame-3" d="M150 14 C145 8,148 4,150 0 C152 4,155 8,150 14 Z" fill="#ffc66d" />
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="section reveal" id="gift">
+        <p class="eyebrow">La Révélation</p>
+        <h1>Bienvenue, Lady Valentine Josse</h1>
+        <p>
+          Tu es maintenant Lady de ton propre petit coin d'Écosse. Un cadeau symbolique pour célébrer ta douceur, ta force et ta lumière.
+        </p>
+      </section>
+
+      <section class="section card-grid reveal">
+        <article class="info-card">
+          <h3>Numéro de parcelle</h3>
+          <p>V15876</p>
+        </article>
+        <article class="info-card">
+          <h3>Surface</h3>
+          <p>10 pieds carrés</p>
+        </article>
+        <article class="info-card">
+          <h3>Coordonnées</h3>
+          <p>56.626901436027, -5.305677031588</p>
+        </article>
+      </section>
+
+      <section class="section reveal">
+        <p class="eyebrow">Ta parcelle en Écosse</p>
+        <h2>Une vue près de Glencoe</h2>
+        <div id="map" aria-label="Carte OpenStreetMap de la parcelle offerte"></div>
+        <p class="map-note">
+          Le point exact est indiqué sur la carte. Tu peux zoomer et dézoomer pour explorer les paysages autour.
+        </p>
+      </section>
+
+      <section class="section reveal">
+        <p class="eyebrow">Certificat</p>
+        <h1>Ton certificat officiel</h1>
+        <p>
+          Le certificat PDF est disponible ci-dessous.
+        </p>
+        <p>Évidemment, la version physique est bien plus belle. Il te suffit de me faire un bisou pour l'obtenir.</p>
+        <a class="cta" href="./assets/certificate/certificate.pdf" target="_blank" rel="noopener noreferrer">
+          Ouvrir le certificat (PDF)
+        </a>
+      </section>
+
+      <section class="section reveal final-note">
+        <h1>Joyeux anniversaire, mon amour</h1>
+        <p>
+          Que ce nouveau titre te rappelle toujours à quel point tu es aimée, précieuse et profondément admirée. Aujourd'hui et pour toujours.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Détails du cadeau via <a
+          href="https://info.highlandtitles.com/welcome/?token=THBidDlVWm8wZFNNbWNOU1RybEFsQlZNV1YySGR4V1ZxTjkvZSt5K0VqSjlQbGcvbTlnbmxyd1BXRkYrRWVKTm9wc0pQa3VKV0tBdzZUUHJUVWdKKzFYWVBDWEZGdVdMVEE4eXNUSC9KWG9rTHpXY1pGOG9wK205Z0JJeXFaLzRaRFQ4VUZ4LzBPQ1o5Q0YxQ0U0TVhRPT0%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Highland Titles
+        </a
+        >
+      </p>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>

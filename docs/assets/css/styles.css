@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #f7c6d6 !important;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", serif;
+  margin: 0.5rem 0;
+}
+
+.section h1,
+.section h2 {
+  font-size: clamp(2rem, 4.3vw, 3rem);
+  line-height: 1.12;
+  margin-bottom: 0.9rem;
+}
+
+.section p {
+  color: #c6d0e5;
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+.cta {
+  margin-top: 1rem;
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f7c6d6, #f18fb0);
+  color: #2f1430;
+  padding: 0.8rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(241, 143, 176, 0.4);
+}
+
+.cta.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #e8edf8;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.25rem 3rem;
+}
+
+.section {
+  margin: 1.25rem auto;
+  padding: 1.5rem;
+  width: min(920px, 100%);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.info-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.info-card p {
+  color: #f7c6d6;
+  font-weight: 600;
+}
+
+#map {
+  width: 100%;
+  height: 380px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Professional Leaflet theme switch styling */
+.leaflet-control-layers {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 12px !important;
+  background: rgba(12, 18, 32, 0.88) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+  color: #e8edf8;
+  font-family: Inter, sans-serif;
+}
+
+.leaflet-control-layers-expanded {
+  padding: 10px 12px !important;
+  min-width: 128px;
+}
+
+.leaflet-control-layers-base label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #dbe4f7;
+}
+
+.leaflet-control-layers-selector {
+  accent-color: #f18fb0;
+}
+
+.leaflet-control-layers-base span {
+  letter-spacing: 0.01em;
+}
+
+.crown-marker-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.crown-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, #ffdbe8 0%, #f7c6d6 45%, #f18fb0 100%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 18px rgba(241, 143, 176, 0.55);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.map-note {
+  margin-top: 0.8rem;
+  color: #b6c0d8;
+  line-height: 1.7;
+}
+
+.cake-wrap {
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cake-svg {
+  width: min(280px, 72vw);
+  height: auto;
+  animation: float 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
+}
+
+.flame {
+  transform-origin: center 12px;
+  animation: flameFlicker 0.2s ease-in-out infinite alternate;
+}
+
+.flame-2 {
+  animation-delay: 0.05s;
+}
+
+.flame-3 {
+  animation-delay: 0.1s;
+}
+
+.final-note {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.2rem;
+  color: #9ba9c7;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #f7c6d6;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 198, 214, 0.45);
+}
+
+footer a:hover {
+  color: #f18fb0;
+  border-bottom-color: rgba(241, 143, 176, 0.7);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.12) translateY(-1px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 700px) {
+  #map {
+    height: 300px;
+  }
+}
